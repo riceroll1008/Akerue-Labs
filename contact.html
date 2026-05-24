@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Akerue Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f6f5f2;
+      --text: #1a1a18;
+      --text-muted: #6b6b67;
+      --text-faint: #a8a8a3;
+      --border: rgba(0,0,0,0.1);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg); }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 3rem; border-bottom: 0.5px solid var(--border);
+      position: sticky; top: 0; background: var(--bg); z-index: 10;
+    }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 22px; text-decoration: none; color: var(--text); }
+    .logo span { font-style: italic; opacity: 0.4; font-size: 13px; margin-left: 6px; font-family: 'DM Sans', sans-serif; font-weight: 300; }
+    .nav-links { display: flex; gap: 2rem; font-size: 14px; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-back { font-size: 13px; color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .nav-back::before { content: '←'; }
+
+    .page-hero { padding: 5rem 3rem 3.5rem; border-bottom: 0.5px solid var(--border); max-width: 640px; }
+    .page-tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 1.5rem; font-weight: 500; }
+    .page-hero h1 { font-family: 'DM Serif Display', serif; font-size: 48px; line-height: 1.1; font-weight: 400; margin-bottom: 1rem; }
+    .page-hero h1 em { font-style: italic; color: var(--text-muted); }
+    .page-hero p { font-size: 16px; color: var(--text-muted); line-height: 1.75; font-weight: 300; }
+
+    .contact-meta { padding: 2.5rem 3rem; border-bottom: 0.5px solid var(--border); display: flex; gap: 3rem; }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); font-weight: 500; }
+    .meta-value { font-size: 14px; color: var(--text-muted); }
+
+    .founders-strip { padding: 2.5rem 3rem; border-bottom: 0.5px solid var(--border); display: flex; gap: 2rem; align-items: center; }
+    .founders-strip-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); font-weight: 500; margin-right: 1rem; white-space: nowrap; }
+    .founder-chip { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 0.5px solid var(--border); border-radius: 100px; }
+    .f-dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; }
+    .f-kara { background: #E6F1FB; color: #0C447C; }
+    .f-eugene { background: #E1F5EE; color: #085041; }
+    .chip-name { font-size: 13px; font-weight: 500; }
+    .chip-role { font-size: 12px; color: var(--text-muted); }
+
+    .form-section { padding: 3.5rem 3rem; max-width: 620px; }
+    .form-heading { font-size: 15px; font-weight: 500; margin-bottom: 0.25rem; }
+    .form-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 2.5rem; }
+
+    .field { margin-bottom: 1.25rem; }
+    .field label { display: block; font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 7px; letter-spacing: 0.04em; }
+    .field input, .field select, .field textarea {
+      width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14px;
+      padding: 11px 14px; border-radius: var(--radius-md);
+      border: 0.5px solid var(--border);
+      background: var(--bg-secondary); color: var(--text);
+      outline: none; transition: border 0.15s, background 0.15s;
+      appearance: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: rgba(0,0,0,0.35); background: var(--bg);
+    }
+    .field textarea { resize: vertical; min-height: 100px; line-height: 1.65; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .interest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .interest-pill {
+      padding: 9px 14px; border-radius: var(--radius-md);
+      border: 0.5px solid var(--border); font-size: 13px;
+      cursor: pointer; color: var(--text-muted);
+      background: var(--bg-secondary); transition: all 0.12s;
+      user-select: none;
+    }
+    .interest-pill:hover { border-color: rgba(0,0,0,0.25); }
+    .interest-pill.on { border-color: var(--text); background: var(--bg); color: var(--text); font-weight: 500; }
+
+    .submit-btn {
+      margin-top: 0.5rem; width: 100%; padding: 13px;
+      background: var(--text); color: var(--bg);
+      font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+      border: none; border-radius: var(--radius-md); cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .submit-btn:hover { opacity: 0.82; }
+
+    .privacy { font-size: 11px; color: var(--text-faint); text-align: center; margin-top: 0.75rem; line-height: 1.5; }
+
+    #success { display: none; padding: 5rem 3rem; text-align: center; }
+    #success .check { font-size: 40px; margin-bottom: 1.5rem; }
+    #success h2 { font-family: 'DM Serif Display', serif; font-size: 32px; font-weight: 400; margin-bottom: 0.75rem; }
+    #success p { font-size: 15px; color: var(--text-muted); }
+
+    footer { padding: 2rem 3rem; border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; font-size: 12px; color: var(--text-faint); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">Akerue Labs <span>inc.</span></a>
+    <div class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="index.html#programs">Programs</a>
+      <a href="index.html#team">Team</a>
+    </div>
+    <a href="index.html" class="nav-back">Back to home</a>
+  </nav>
+
+  <div id="main">
+    <div class="page-hero">
+      <div class="page-tag">Contact & Waitlist</div>
+      <h1>Let's figure out<br>where to <em>begin.</em></h1>
+      <p>Whether you're an organization exploring AI training or an individual curious about our programs, we'd love to hear from you. We read every message.</p>
+    </div>
+
+    <div class="contact-meta">
+      <div class="meta-item">
+        <span class="meta-label">Email</span>
+        <span class="meta-value">hello@akeruelabs.com</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Location</span>
+        <span class="meta-value">Vancouver, BC, Canada</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Response time</span>
+        <span class="meta-value">Usually within 48 hours</span>
+      </div>
+    </div>
+
+    <div class="founders-strip">
+      <span class="founders-strip-label">You'll hear from</span>
+      <div class="founder-chip">
+        <div class="f-dot f-kara">KC</div>
+        <div>
+          <div class="chip-name">Kara Chu</div>
+          <div class="chip-role">Co-founder</div>
+        </div>
+      </div>
+      <div class="founder-chip">
+        <div class="f-dot f-eugene">EP</div>
+        <div>
+          <div class="chip-name">Eugene Pang</div>
+          <div class="chip-role">Co-founder</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-heading">Join the waitlist</div>
+      <div class="form-sub">Be first to know when programs open for enrollment.</div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>First name</label>
+          <input type="text" placeholder="Your first name" />
+        </div>
+        <div class="field">
+          <label>Last name</label>
+          <input type="text" placeholder="Your last name" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Work email</label>
+        <input type="email" placeholder="you@yourorg.com" />
+      </div>
+
+      <div class="field">
+        <label>Organization</label>
+        <input type="text" placeholder="Where do you work?" />
+      </div>
+
+      <div class="field">
+        <label>I'm interested in</label>
+        <div class="interest-grid">
+          <div class="interest-pill" onclick="this.classList.toggle('on')">AI fundamentals</div>
+          <div class="interest-pill" onclick="this.classList.toggle('on')">Team workshops</div>
+          <div class="interest-pill" onclick="this.classList.toggle('on')">Leadership & strategy</div>
+          <div class="interest-pill" onclick="this.classList.toggle('on')">Custom programs</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Anything else?</label>
+        <textarea placeholder="Tell us a bit about what you're trying to figure out…"></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="document.getElementById('main').style.display='none'; document.getElementById('success').style.display='block';">Join the waitlist</button>
+      <div class="privacy">No spam, ever. Your info stays with Akerue Labs only.</div>
+    </div>
+  </div>
+
+  <div id="success">
+    <div class="check">✓</div>
+    <h2>You're on the list.</h2>
+    <p>Kara or Eugene will be in touch soon.<br>Thanks for your interest in Akerue Labs.</p>
+  </div>
+
+  <footer>
+    <div>© 2026 Akerue Labs Inc. · Vancouver, BC</div>
+    <div>hello@akeruelabs.com</div>
+  </footer>
+</body>
+</html>

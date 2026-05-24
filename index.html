@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akerue Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f6f5f2;
+      --text: #1a1a18;
+      --text-muted: #6b6b67;
+      --text-faint: #a8a8a3;
+      --border: rgba(0,0,0,0.1);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg); }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 3rem; border-bottom: 0.5px solid var(--border);
+      position: sticky; top: 0; background: var(--bg); z-index: 10;
+    }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 22px; text-decoration: none; color: var(--text); }
+    .logo span { font-style: italic; opacity: 0.4; font-size: 13px; margin-left: 6px; font-family: 'DM Sans', sans-serif; font-weight: 300; }
+    .nav-links { display: flex; gap: 2rem; font-size: 14px; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-size: 13px; font-weight: 500; background: var(--text); color: var(--bg);
+      padding: 8px 18px; border-radius: var(--radius-md); text-decoration: none;
+    }
+
+    .hero { padding: 7rem 3rem 6rem; max-width: 760px; }
+    .hero-tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 1.75rem; font-weight: 500; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: 58px; line-height: 1.08; letter-spacing: -0.5px; margin-bottom: 1.75rem; font-weight: 400; }
+    .hero h1 em { font-style: italic; color: var(--text-muted); }
+    .hero p { font-size: 18px; color: var(--text-muted); max-width: 500px; line-height: 1.75; margin-bottom: 2.25rem; font-weight: 300; }
+    .hero-actions { display: flex; gap: 16px; align-items: center; }
+    .btn-primary { background: var(--text); color: var(--bg); padding: 13px 26px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; text-decoration: none; }
+    .btn-ghost { font-size: 14px; color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .btn-ghost::after { content: '→'; }
+
+    section { padding: 4.5rem 3rem; border-top: 0.5px solid var(--border); }
+    .section-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 2.5rem; font-weight: 500; }
+    section h2 { font-family: 'DM Serif Display', serif; font-size: 38px; font-weight: 400; margin-bottom: 1rem; }
+    section .sub { font-size: 15px; color: var(--text-muted); line-height: 1.75; max-width: 500px; margin-bottom: 2.5rem; font-weight: 300; }
+
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .pillar { padding: 1.75rem; border: 0.5px solid var(--border); border-radius: var(--radius-lg); }
+    .pillar-icon { font-size: 20px; margin-bottom: 1rem; color: var(--text-muted); display: block; }
+    .pillar h3 { font-size: 15px; font-weight: 500; margin-bottom: 0.5rem; }
+    .pillar p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .stat { padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-md); }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 36px; }
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+
+    .founders { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .founder-card { padding: 2rem; border: 0.5px solid var(--border); border-radius: var(--radius-lg); }
+    .f-avatar { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px; margin-bottom: 1.25rem; }
+    .f-kara { background: #E6F1FB; color: #0C447C; }
+    .f-eugene { background: #E1F5EE; color: #085041; }
+    .founder-card h3 { font-size: 18px; font-weight: 500; }
+    .founder-card .role { font-size: 13px; color: var(--text-muted); margin: 4px 0 1rem; }
+    .founder-card p { font-size: 13px; color: var(--text-muted); line-height: 1.75; }
+
+    .cta-band { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .cta-band h2 { font-family: 'DM Serif Display', serif; font-size: 34px; font-weight: 400; }
+    .cta-band h2 em { font-style: italic; color: var(--text-muted); }
+
+    footer { padding: 2rem 3rem; border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; font-size: 12px; color: var(--text-faint); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">Akerue Labs <span>inc.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#team">Team</a>
+    </div>
+    <a href="contact.html" class="nav-cta">Get in touch</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-tag">AI Education · Vancouver, BC</div>
+    <h1>Working backwards<br>from the <em>problem.</em></h1>
+    <p>Akerue Labs builds AI education programs designed for the real world — practical, rigorous, and built to last beyond the hype.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn-primary">Join the waitlist</a>
+      <a href="#about" class="btn-ghost">Learn our approach</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section-label">What we do</div>
+    <h2>Education that starts<br>with outcomes.</h2>
+    <p class="sub">We design AI learning experiences that begin not with technology, but with the questions worth asking.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pillar-icon">◈</span>
+        <h3>Curriculum design</h3>
+        <p>Structured programs that build real AI literacy — from fundamentals to applied practice.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">◎</span>
+        <h3>Applied AI training</h3>
+        <p>Hands-on workshops and cohorts for teams ready to put AI to work in their organizations.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">◇</span>
+        <h3>Research & insights</h3>
+        <p>Evidence-based research on how people learn AI — and what actually makes it stick.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="section-label">By the numbers</div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Founders with deep domain expertise</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Singular focus: AI education done right</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Problems worth working backwards from</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="section-label">Our founders</div>
+    <h2>The team.</h2>
+    <p class="sub">Two people, one mission: making AI education actually useful.</p>
+    <div class="founders">
+      <div class="founder-card">
+        <div class="f-avatar f-kara">KC</div>
+        <h3>Kara Chu</h3>
+        <div class="role">Co-founder · Learning Design & Curriculum</div>
+        <p>Kara has spent a decade designing learning experiences at the intersection of technology and human understanding. She leads Akerue's curriculum strategy, ensuring every program is grounded in how people actually learn — not just what's trending in AI.</p>
+      </div>
+      <div class="founder-card">
+        <div class="f-avatar f-eugene">EP</div>
+        <h3>Eugene Pang</h3>
+        <div class="role">Co-founder · Research & Applied AI</div>
+        <p>Eugene brings a research-first lens to AI education, with a background spanning applied machine learning and organizational learning. He leads Akerue's research initiatives and ensures every program is evidence-based, not just enthusiasm-driven.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta-band">
+      <h2>Ready to work backwards from the <em>right</em> questions?</h2>
+      <a href="contact.html" class="btn-primary">Start a conversation</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Akerue Labs Inc. · Vancouver, BC</div>
+    <div>hello@akeruelabs.com</div>
+  </footer>
+</body>
+</html>
